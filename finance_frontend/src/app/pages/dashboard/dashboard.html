@@ -1,0 +1,119 @@
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-badge"><i class="bi bi-stars"></i> Vos finances, en toute clarté</span>
+    <h1>Bonjour {{ nomUtilisateur }}</h1>
+    <p>Voici un aperçu de votre situation financière ce mois-ci.</p>
+  </div>
+  <i class="bi bi-wallet2 hero-icon"></i>
+</section>
+
+@if (resume) {
+  <div class="stats">
+    <div class="stat-card highlight">
+      <div class="stat-icon"><i class="bi bi-wallet2"></i></div>
+      <span class="stat-label">Solde total</span>
+      <span class="stat-value">{{ resume.soldeTotal }} DT</span>
+      <span class="stat-note">Calculé automatiquement</span>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon income"><i class="bi bi-arrow-down-circle"></i></div>
+      <span class="stat-label">Revenus du mois</span>
+      <span class="stat-value income">+ {{ resume.revenusDuMois }} DT</span>
+      <span class="stat-note">Ce mois-ci</span>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon expense"><i class="bi bi-arrow-up-circle"></i></div>
+      <span class="stat-label">Dépenses du mois</span>
+      <span class="stat-value expense">- {{ resume.depensesDuMois }} DT</span>
+      <span class="stat-note">Ce mois-ci</span>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon"><i class="bi bi-graph-up"></i></div>
+      <span class="stat-label">Bilan du mois</span>
+      <span class="stat-value">{{ resume.revenusDuMois - resume.depensesDuMois }} DT</span>
+      <span class="stat-note">Revenus − dépenses</span>
+    </div>
+  </div>
+} @else {
+  <div class="panel">
+    <div class="panel-body empty">
+      <i class="bi bi-hourglass-split"></i>
+      <span>Chargement...</span>
+    </div>
+  </div>
+}
+
+<!-- ===== ANALYSE INTÉGRÉE ===== -->
+@if (analyse) {
+  <div class="page-head" style="margin-top: 30px">
+    <div>
+      <h2 style="font-size: 22px; margin: 0; display: flex; align-items: center; gap: 10px">
+        <i class="bi bi-graph-up"></i> Analyse de vos finances
+      </h2>
+    </div>
+    <div class="filtre-groupe">
+      <span class="filtre-label"><i class="bi bi-calendar3"></i> Mois analysé</span>
+      <div class="mois-select droite">
+        <button type="button" class="type-select-btn" (click)="basculerListeMois()">
+          <span>{{ labelMoisChoisi() }}</span>
+          <i class="bi bi-chevron-down"></i>
+        </button>
+        @if (listeMoisOuverte) {
+          <div class="mois-panneau">
+            <div class="mois-annee-nav">
+              <button type="button" (click)="changerAnnee(-1)">
+                <i class="bi bi-chevron-left"></i>
+              </button>
+              <span>{{ anneeAffichee }}</span>
+              <button type="button" (click)="changerAnnee(1)">
+                <i class="bi bi-chevron-right"></i>
+              </button>
+            </div>
+            <div class="mois-grille">
+              @for (nom of nomsMois; track $index) {
+                <button
+                  type="button"
+                  class="mois-case"
+                  [class.actif]="moisEstActif($index)"
+                  (click)="choisirMois($index)"
+                >
+                  {{ nom }}
+                </button>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- Camembert dépenses du mois -->
+  <div class="panel">
+    <div class="panel-head">
+      <h2><i class="bi bi-pie-chart-fill"></i> Vos dépenses ce mois-ci</h2>
+    </div>
+    <div class="panel-body">
+      @if (aDesDonnees(analyse.depensesParCategorie)) {
+        <div class="chart-box"><canvas id="chartDepenses"></canvas></div>
+      } @else {
+        <div class="empty">
+          <i class="bi bi-pie-chart"></i>
+          <span>Aucune dépense avec catégorie pour ce mois</span>
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- Courbe évolution -->
+  <div class="panel">
+    <div class="panel-head">
+      <h2><i class="bi bi-graph-up-arrow"></i> Évolution sur 6 mois</h2>
+    </div>
+    <div class="panel-body">
+      <div class="chart-box"><canvas id="chartEvolution"></canvas></div>
+    </div>
+  </div>
+}
