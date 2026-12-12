@@ -15,7 +15,6 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import java.time.LocalDate;
 
-
 import java.util.Optional;
 
 @Service
@@ -31,17 +30,15 @@ public class AuthService {
     // ---------- INSCRIPTION ----------
     public AuthResponse inscrire(RegisterRequest request) {
 
-        // 1. Vérifier que l'email n'existe pas déjà
         if (utilisateurRepository.existsByEmail(request.getEmail())) {
             throw new RuntimeException("Cet email est déjà utilisé");
         }
 
-        // 2. Créer l'utilisateur
         Utilisateur user = new Utilisateur();
         user.setNom(request.getNom());
         user.setPrenom(request.getPrenom());
         user.setEmail(request.getEmail());
-        user.setMotDePasse(passwordEncoder.encode(request.getMotDePasse())); // chiffrement
+        user.setMotDePasse(passwordEncoder.encode(request.getMotDePasse()));
         user.setRevenuMensuel(request.getRevenuMensuel() != null ? request.getRevenuMensuel() : 0.0);
         user.setSoldeInitial(request.getSoldeInitial() != null ? request.getSoldeInitial() : 0.0);
         user.setEstActif(true);
@@ -57,7 +54,6 @@ public class AuthService {
 
         Utilisateur saved = utilisateurRepository.save(user);
 
-        // 3. Créer automatiquement son portefeuille unique
         Portefeuille portefeuille = new Portefeuille();
         portefeuille.setNom("Mon portefeuille");
         portefeuille.setType("Principal");
@@ -65,7 +61,6 @@ public class AuthService {
         portefeuille.setUtilisateur(saved);
         portefeuilleRepository.save(portefeuille);
 
-        // 4. Générer le jeton
         String token = jwtService.genererToken(saved.getEmail(), "USER");
 
         return new AuthResponse(token, "USER", saved.getNom(), saved.getPrenom(), saved.getEmail());
@@ -74,7 +69,6 @@ public class AuthService {
     // ---------- CONNEXION ----------
     public AuthResponse connecter(LoginRequest request) {
 
-        // 1. Chercher d'abord parmi les administrateurs
         Optional<Administrateur> admin = administrateurRepository.findByEmail(request.getEmail());
         if (admin.isPresent()) {
             if (passwordEncoder.matches(request.getMotDePasse(), admin.get().getMotDePasse())) {
@@ -85,7 +79,6 @@ public class AuthService {
             throw new RuntimeException("Mot de passe incorrect");
         }
 
-        // 2. Sinon chercher parmi les utilisateurs
         Utilisateur user = utilisateurRepository.findByEmail(request.getEmail())
                 .orElseThrow(() -> new RuntimeException("Aucun compte avec cet email"));
 
@@ -100,4 +93,6 @@ public class AuthService {
         String token = jwtService.genererToken(user.getEmail(), "USER");
         return new AuthResponse(token, "USER", user.getNom(), user.getPrenom(), user.getEmail());
     }
+
+   
 }
