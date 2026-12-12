@@ -72,8 +72,6 @@ public class BudgetService {
 
         Budget budget = new Budget();
         budget.setLimiteMensuelle(request.getLimiteMensuelle());
-        budget.setMois(request.getMois());
-        budget.setUtilisationActuelle(0.0);
         budget.setUtilisateur(user);
         budget.setCategorie(cat);
 
@@ -95,7 +93,6 @@ public class BudgetService {
                 .orElseThrow(() -> new RuntimeException("Catégorie introuvable"));
 
         budget.setLimiteMensuelle(request.getLimiteMensuelle());
-        budget.setMois(request.getMois());
         budget.setCategorie(cat);
 
         return budgetRepository.save(budget);

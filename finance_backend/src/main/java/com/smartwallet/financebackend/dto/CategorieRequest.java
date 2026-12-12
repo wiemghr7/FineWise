@@ -14,7 +14,4 @@ public class CategorieRequest {
     @Pattern(regexp = "REVENU|DEPENSE", message = "Le type doit être REVENU ou DEPENSE")
     private String type;
 
-    private String icone;
-
-    private String couleur;
 }

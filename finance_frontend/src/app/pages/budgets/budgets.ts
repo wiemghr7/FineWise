@@ -21,8 +21,6 @@ export class Budgets implements OnInit {
   confirmationOuverte = false;
   idASupprimer: number | null = null;
 
-  moisActuel = '';
-
   constructor(
     private budgetService: BudgetService,
     private categorieService: CategorieService,
@@ -30,8 +28,6 @@ export class Budgets implements OnInit {
   ) {}
 
   ngOnInit() {
-    const maintenant = new Date();
-    this.moisActuel = `${maintenant.getFullYear()}-${String(maintenant.getMonth() + 1).padStart(2, '0')}`;
     this.charger();
     this.chargerCategories();
   }
@@ -125,7 +121,6 @@ export class Budgets implements OnInit {
     const donnees = {
       limiteMensuelle: parseFloat(limite),
       categorieId: this.categorieChoisieId,
-      mois: this.moisActuel,
     };
 
     const appel = this.idEnEdition

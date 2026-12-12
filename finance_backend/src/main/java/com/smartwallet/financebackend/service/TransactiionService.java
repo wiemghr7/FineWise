@@ -50,7 +50,6 @@ public class TransactiionService {
         t.setType(request.getType());
         t.setDate(request.getDate());
         t.setDescription(request.getDescription());
-        t.setEstRecurrente(false);
         t.setPortefeuille(portefeuille);
 
         if (request.getCategorieId() != null) {

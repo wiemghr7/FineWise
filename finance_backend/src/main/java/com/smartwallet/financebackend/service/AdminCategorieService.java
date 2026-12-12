@@ -34,8 +34,6 @@ public class AdminCategorieService {
         Categorie cat = new Categorie();
         cat.setNom(request.getNom());
         cat.setType(request.getType());
-        cat.setIcone(request.getIcone() != null ? request.getIcone() : "bi-tag");
-        cat.setCouleur(request.getCouleur() != null ? request.getCouleur() : "#4a86bd");
         cat.setEstGlobale(true);
         cat.setAdministrateur(admin);
 
@@ -52,8 +50,6 @@ public class AdminCategorieService {
 
         cat.setNom(request.getNom());
         cat.setType(request.getType());
-        if (request.getIcone() != null) cat.setIcone(request.getIcone());
-        if (request.getCouleur() != null) cat.setCouleur(request.getCouleur());
 
         return categorieRepository.save(cat);
     }

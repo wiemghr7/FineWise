@@ -6,8 +6,6 @@ export interface Categorie {
   id: number;
   nom: string;
   type: string;
-  icone: string;
-  couleur: string;
   estGlobale: boolean;
 }
 

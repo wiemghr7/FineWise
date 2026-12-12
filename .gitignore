@@ -1,1 +1,19 @@
+# Dossiers generes
 node_modules
+target
+.angular
+dist
+venv/*
+__pycache__/
+
+# Outils / IDE
+.vscode
+.idea
+.mvn
+
+# Secrets - ne pas publier
+finance_backend/src/main/resources/application.properties
+
+# Fichiers temporaires
+*.bkp
+.$*

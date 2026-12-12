@@ -16,10 +16,7 @@ public class Budget {
     @Column(name = "limite_mensuelle", nullable = false)
     private Double limiteMensuelle;
 
-    @Column(nullable = false, length = 20)
-    private String mois;
-
-    @Column(name = "utilisation_actuelle")
+    @Transient
     private Double utilisationActuelle = 0.0;
 
     @ManyToOne

@@ -77,7 +77,7 @@ export class AdminCategories implements OnInit {
 
     this.chargement = true;
 
-    const donnees = { nom: nom.trim(), type: type, icone: 'bi-tag', couleur: '#4a86bd' };
+    const donnees = { nom: nom.trim(), type: type };
 
     const appel = this.idEnEdition
       ? this.service.modifier(this.idEnEdition, donnees)

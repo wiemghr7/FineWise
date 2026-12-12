@@ -19,12 +19,6 @@ public class Categorie {
     @Column(length = 20)
     private String type;   // "REVENU" ou "DEPENSE"
 
-    @Column(length = 100)
-    private String icone;
-
-    @Column(length = 20)
-    private String couleur;
-
     @Column(name = "est_globale")
     private Boolean estGlobale = false;
 
@@ -37,4 +31,6 @@ public class Categorie {
     @JoinColumn(name = "utilisateur_id")
     @JsonIgnore
     private Utilisateur utilisateur;
+
+    
 }

@@ -333,7 +333,7 @@ export class Transactions implements OnInit {
       return;
     }
 
-    const donnees = { nom: nom.trim(), type: this.typeChoisi, icone: 'bi-tag', couleur: '#4a86bd' };
+    const donnees = { nom: nom.trim(), type: this.typeChoisi };
 
     this.categorieService.creer(donnees).subscribe({
       next: (nouvelle) => {

@@ -14,6 +14,4 @@ public class BudgetRequest {
     @NotNull(message = "La catégorie est obligatoire")
     private Long categorieId;
 
-    @NotNull(message = "Le mois est obligatoire")
-    private String mois;   // format "2026-08"
 }

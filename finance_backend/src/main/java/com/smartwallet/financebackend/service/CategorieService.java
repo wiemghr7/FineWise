@@ -102,8 +102,6 @@ public class CategorieService {
         Categorie cat = new Categorie();
         cat.setNom(request.getNom());
         cat.setType(request.getType());
-        cat.setIcone(request.getIcone() != null ? request.getIcone() : "bi-tag");
-        cat.setCouleur(request.getCouleur() != null ? request.getCouleur() : "#4a86bd");
         cat.setEstGlobale(false);
         cat.setUtilisateur(user);
 

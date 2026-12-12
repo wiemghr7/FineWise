@@ -48,8 +48,6 @@ public class ObjectifService {
         Categorie cat = new Categorie();
         cat.setNom(nomCat);
         cat.setType("DEPENSE");
-        cat.setIcone("bi-piggy-bank");
-        cat.setCouleur("#3d8b72");
         cat.setEstGlobale(false);
         cat.setUtilisateur(user);
         return categorieRepository.save(cat);

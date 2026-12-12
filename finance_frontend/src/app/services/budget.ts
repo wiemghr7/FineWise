@@ -5,7 +5,6 @@ import { Observable } from 'rxjs';
 export interface Budget {
   id: number;
   limiteMensuelle: number;
-  mois: string;
   utilisationActuelle: number;
   categorie: any;
 }
