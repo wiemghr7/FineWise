@@ -17,3 +17,8 @@ finance_backend/src/main/resources/application.properties
 # Fichiers temporaires
 *.bkp
 .$*
+# Documents perso - ne pas publier
+base_smart_wallet.pdf
+unnamed.webp
+*.drawio
+*.drawio.pdf
